@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <h2>🎓 CourseHub</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html" style="margin-left: 12px;">Dashboard</a>
+  </div>
+</nav>
+
+<h2 id="courseTitle" style="text-align:center;">Course</h2>
+<p id="courseDescription" style="text-align:center;"></p>
+
+<div style="display:flex; justify-content:center; padding: 10px;">
+  <div id="courseMedia"></div>
+</div>
+
+<h3>Comments</h3>
+<input id="comment" placeholder="Write comment">
+<button onclick="addComment()">Post</button>
+
+<div id="comments"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

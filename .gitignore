@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+
+# PHP dependencies
+vendor/
+
+# Node dependencies (if added later)
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+# Local server / runtime caches
+*.pid
+*.seed

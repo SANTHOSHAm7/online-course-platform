@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">🎓</div>
+      <div>
+        <div class="brand-name">CourseHub</div>
+        <div class="brand-sub">Learning Dashboard</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="Dashboard navigation">
+      <a class="nav-item active" href="#dashboard" data-target="dashboard"><span class="nav-ico" aria-hidden="true">🏠</span><span>Dashboard</span></a>
+      <a class="nav-item" href="#my-courses" data-target="my-courses"><span class="nav-ico" aria-hidden="true">📚</span><span>My Courses</span></a>
+      <a class="nav-item" href="index.html"><span class="nav-ico" aria-hidden="true">🧭</span><span>Browse Courses</span></a>
+      <a class="nav-item" href="#assignments" data-target="assignments"><span class="nav-ico" aria-hidden="true">📝</span><span>Assignments</span></a>
+      <a class="nav-item" href="#certificates" data-target="certificates"><span class="nav-ico" aria-hidden="true">🎓</span><span>Certificates</span></a>
+      <a class="nav-item" href="#leaderboard" data-target="leaderboard"><span class="nav-ico" aria-hidden="true">🏆</span><span>Leaderboard</span></a>
+      <a class="nav-item" href="#community" data-target="community"><span class="nav-ico" aria-hidden="true">👥</span><span>Community</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+        <input id="dashboardSearch" type="text" placeholder="Search a course...">
+      </div>
+      <div class="topbar-right">
+        <div class="pill" id="userPill">Not logged in</div>
+        <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section class="hero dash-anchor" id="dashboard">
+      <div>
+        <h2>Ready to keep learning?</h2>
+        <p>Keep your learning journey going. You're one step closer to your goals.</p>
+        <div class="hero-actions">
+          <button id="resumeBtn" type="button">Resume Last Course</button>
+          <a class="link-btn" href="index.html">Explore New Courses</a>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <div class="badge">HTML</div>
+        <div class="badge">CSS</div>
+        <div class="badge">JS</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Courses Completed</div>
+        <div class="stat-value" id="statCompleted">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Certificates Earned</div>
+        <div class="stat-value" id="statCertificates">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hours Learned</div>
+        <div class="stat-value" id="statHours">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Streak (Days)</div>
+        <div class="stat-value" id="statStreak">0</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="left-col">
+        <div class="section-head">
+          <h3>Continue Learning</h3>
+        </div>
+        <div class="continue-card" id="continueCard">
+          <div>
+            <div class="continue-title" id="continueTitle">Pick a course</div>
+            <div class="continue-sub" id="continueSub">Open any course to start learning.</div>
+            <div class="progress-line"><div class="progress-fill" id="continueProgress" style="width: 0%;"></div></div>
+          </div>
+          <a class="continue-btn" id="continueBtn" href="index.html">Browse</a>
+        </div>
+
+        <div class="section-head dash-anchor" id="my-courses" style="margin-top: 18px;">
+          <h3>My Courses</h3>
+          <a class="muted-link" href="index.html">See all</a>
+        </div>
+        <div id="dashboardCourses" class="card-grid"></div>
+
+        <div class="panel dash-anchor" id="assignments" style="margin-top: 14px;">
+          <div class="panel-title">Assignments</div>
+          <div class="panel-sub">Assignments will appear here (coming soon).</div>
+        </div>
+
+        <div class="panel dash-anchor" id="certificates">
+          <div class="panel-title">Certificates</div>
+          <div class="panel-sub">You have <b id="certCount">0</b> certificate(s). Complete more courses to earn new ones.</div>
+        </div>
+      </div>
+
+      <aside class="right-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">You're on fire</div>
+              <div class="panel-sub" id="fireSub">Keep the momentum going.</div>
+            </div>
+            <button id="startLearningBtn" type="button">Start Learning</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Study Time</div>
+          <div class="panel-sub" id="learningMeta">Loading study time...</div>
+          <div class="chart chart-7" aria-label="Study time (last 7 days)">
+            <div class="bar">
+              <div class="bar-fill" id="barD1" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL1">D1</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD2" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL2">D2</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD3" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL3">D3</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD4" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL4">D4</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD5" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL5">D5</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD6" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL6">D6</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barD7" style="height: 8%;"></div>
+              <div class="bar-label" id="barDL7">D7</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel dash-anchor" id="leaderboard">
+          <div class="panel-title">Leaderboard</div>
+          <div class="leader" id="leaderboard">
+            <div class="leader-row">
+              <div class="avatar">A</div>
+              <div class="leader-name">AlexR_21</div>
+              <div class="leader-score">1,520</div>
+            </div>
+            <div class="leader-row">
+              <div class="avatar">L</div>
+              <div class="leader-name">LearnWithMira</div>
+              <div class="leader-score">1,340</div>
+            </div>
+            <div class="leader-row">
+              <div class="avatar">C</div>
+              <div class="leader-name">CodeJunkie</div>
+              <div class="leader-score">1,110</div>
+            </div>
+            <div class="leader-row">
+              <div class="avatar">D</div>
+              <div class="leader-name">DesignGuru</div>
+              <div class="leader-score">980</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel dash-anchor" id="community">
+          <div class="panel-title">Community</div>
+          <div class="panel-sub">Ask questions and share your progress (coming soon).</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
