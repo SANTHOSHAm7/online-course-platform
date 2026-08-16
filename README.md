@@ -1,16 +1,28 @@
-# Online Course Platform
+# 🎓 Online Course Platform
 
-This is a simple online course platform (PHP + frontend) developed for learning and demonstration.
+A web-based online learning platform where users can register, log in, browse courses, watch course content, and track their learning progress.
 
-How to use locally (XAMPP):
+## 🌐 Live Website
 
-1. Put the project in your web server root (for example `c:\xampp\htdocs`).
-2. Import `backend/database.sql` into your MySQL server if needed.
-3. Start Apache and MySQL in XAMPP and open `http://localhost/online-course-platform/frontend/`.
+👉 https://onlinecourseplatform.gamer.free
 
-To publish to GitHub:
+## 🛠️ Technologies Used
 
-- Initialize git and commit the files (this repository already has an initial commit created by the assistant).
-- Create a remote repository on GitHub and push, see the commands in the project root.
+- HTML5
+- CSS3
+- JavaScript
+- PHP
+- MySQL
+- InfinityFree Hosting
 
-If you want, I can create the GitHub repo for you (requires `gh` CLI and authentication), or you can run the push commands yourself.
+## ✨ Features
+
+- User Registration
+- User Login
+- Course Listing
+- Course Details
+- Video Learning
+- Learning Progress
+- Dashboard
+- Course Reviews/Comments
+- MySQL Database Integration
